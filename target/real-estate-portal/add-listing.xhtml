@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+	<title>Add Listing</title>
+	<h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body class="app-shell">
+	<header class="app-header">
+		<div class="header-inner">
+			<h:link outcome="home.xhtml" value="Real Estate Portal" styleClass="brand"/>
+			<nav class="nav-links">
+				<h:link outcome="home.xhtml" value="Home" styleClass="nav-link"/>
+				<h:link outcome="add-listing.xhtml" value="Add Listing" styleClass="nav-link active"/>
+				<h:link outcome="listings.xhtml" value="View Listings" styleClass="nav-link"/>
+				<h:link outcome="contact-seller.xhtml" value="Contact Seller" styleClass="nav-link"/>
+			</nav>
+		</div>
+	</header>
+
+	<main class="main-content">
+		<h1 class="section-title">Create a New Property Listing</h1>
+		<p class="results-summary">Capture property details, assign an agent, and publish instantly.</p>
+
+		<h:messages id="messages" globalOnly="true" styleClass="messages"/>
+
+		<h:form styleClass="form-card">
+			<div class="form-grid">
+				<div class="form-field">
+					<h:outputLabel for="title" value="Listing title"/>
+					<h:inputText id="title" value="#{addListingBean.title}" required="true" styleClass="input-control"/>
+					<h:message for="title" styleClass="error"/>
+				</div>
+				<div class="form-field">
+					<h:outputLabel for="price" value="Price (₹ / $)"/>
+					<h:inputText id="price" value="#{addListingBean.price}" required="true" converter="currencyConverter" styleClass="input-control"/>
+					<h:message for="price" styleClass="error"/>
+				</div>
+				<div class="form-field">
+					<h:outputLabel for="date" value="Listed date (yyyy-MM-dd)"/>
+					<h:inputText id="date" value="#{addListingBean.listedDate}" converter="localDateConverter" styleClass="input-control"/>
+					<h:message for="date" styleClass="error"/>
+				</div>
+				<div class="form-field">
+					<h:outputLabel for="cat" value="Category"/>
+					<h:selectOneMenu id="cat" value="#{addListingBean.category}" converter="propertyCategoryConverter" styleClass="input-control">
+						<f:selectItems value="#{addListingBean.categories}" var="c" itemLabel="#{c}" itemValue="#{c}"/>
+					</h:selectOneMenu>
+					<h:message for="cat" styleClass="error"/>
+				</div>
+				<div class="form-field" style="grid-column: 1 / -1;">
+					<h:outputLabel for="desc" value="Description"/>
+					<h:inputTextarea id="desc" value="#{addListingBean.description}" styleClass="input-control textarea-control"/>
+				</div>
+				<div class="form-field" style="grid-column: 1 / -1;">
+					<h:outputLabel for="agent" value="Assign to agent"/>
+					<h:selectOneMenu id="agent" value="#{addListingBean.agentId}" styleClass="input-control">
+						<f:selectItems value="#{addListingBean.agents}" var="a" itemValue="#{a.id}" itemLabel="#{a.name} (#{a.email})"/>
+					</h:selectOneMenu>
+					<h:message for="agent" styleClass="error"/>
+				</div>
+			</div>
+
+			<div class="cta-row" style="justify-content: flex-end;">
+				<h:commandButton value="Save Listing" action="#{addListingBean.save}" styleClass="btn btn-primary"/>
+				<h:link outcome="listings.xhtml" value="Back to Listings" styleClass="btn btn-secondary"/>
+			</div>
+		</h:form>
+	</main>
+
+	<footer class="footer">
+		Tip: Point out the LocalDate and Currency converters during your demo.
+	</footer>
+</h:body>
+</html>

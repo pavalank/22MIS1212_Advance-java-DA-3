@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <mkdir dir="D:/WildFly server/wildfly-37.0.0.Final/standalone/deployments" />
+    <copy file="D:\Java DA-3\target/real-estate-portal.war" todir="D:/WildFly server/wildfly-37.0.0.Final/standalone/deployments" overwrite="true" />
+    <touch file="D:/WildFly server/wildfly-37.0.0.Final/standalone/deployments/real-estate-portal.war.dodeploy" />
+  </target>
+</project>

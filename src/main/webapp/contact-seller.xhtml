@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+	<title>Contact Seller</title>
+	<h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body class="app-shell">
+	<header class="app-header">
+		<div class="header-inner">
+			<h:link outcome="home.xhtml" value="Real Estate Portal" styleClass="brand"/>
+			<nav class="nav-links">
+				<h:link outcome="home.xhtml" value="Home" styleClass="nav-link"/>
+				<h:link outcome="add-listing.xhtml" value="Add Listing" styleClass="nav-link"/>
+				<h:link outcome="listings.xhtml" value="View Listings" styleClass="nav-link"/>
+				<h:link outcome="contact-seller.xhtml" value="Contact Seller" styleClass="nav-link active"/>
+			</nav>
+		</div>
+	</header>
+
+	<main class="main-content">
+		<h1 class="section-title">Start a Conversation with the Seller</h1>
+		<p class="results-summary">Provide your contact details and message; we&apos;ll associate it with the selected property.</p>
+
+		<h:messages id="messages" globalOnly="true" styleClass="messages"/>
+
+		<h:panelGroup rendered="#{not empty contactBean.selectedProperty}" layout="block" styleClass="feature-card" style="margin-bottom: 24px;">
+			<h3 style="margin-top: 0;">Property of interest</h3>
+			<p style="margin: 6px 0 4px;"><strong>#{contactBean.selectedProperty.title}</strong></p>
+			<p style="margin: 0; color: var(--text-muted);">
+				#{contactBean.selectedProperty.category} •
+				<h:outputText value="#{contactBean.selectedProperty.price}">
+					<f:converter converterId="currencyConverter"/>
+				</h:outputText>
+				• Listed on
+				<h:outputText value="#{contactBean.selectedProperty.listedDate}">
+					<f:converter converterId="localDateConverter"/>
+				</h:outputText>
+			</p>
+		</h:panelGroup>
+
+		<h:form styleClass="form-card">
+			<div class="form-grid">
+				<div class="form-field">
+					<h:outputLabel for="name" value="Your name"/>
+					<h:inputText id="name" value="#{contactBean.customerName}" required="true" styleClass="input-control"/>
+					<h:message for="name" styleClass="error"/>
+				</div>
+				<div class="form-field">
+					<h:outputLabel for="email" value="Email address"/>
+					<h:inputText id="email" value="#{contactBean.customerEmail}" required="true" validator="emailValidator" styleClass="input-control"/>
+					<h:message for="email" styleClass="error"/>
+				</div>
+				<div class="form-field">
+					<h:outputLabel for="phone" value="Phone"/>
+					<h:inputText id="phone" value="#{contactBean.customerPhone}" styleClass="input-control" placeholder="+1 555 123 4567"/>
+				</div>
+				<div class="form-field" style="grid-column: 1 / -1;">
+					<h:outputLabel for="msg" value="Message to seller"/>
+					<h:inputTextarea id="msg" value="#{contactBean.message}" styleClass="input-control textarea-control" required="true"
+					                 placeholder="Hi, I am interested in this property. Could you share more details?"/>
+					<h:message for="msg" styleClass="error"/>
+				</div>
+			</div>
+
+			<div class="cta-row" style="justify-content: flex-end;">
+				<h:commandButton value="Send Inquiry" action="#{contactBean.submit}" styleClass="btn btn-primary"/>
+				<h:link outcome="listings.xhtml" value="Back to Listings" styleClass="btn btn-secondary"/>
+			</div>
+		</h:form>
+	</main>
+
+	<footer class="footer">
+		Reminder: demonstrate the email validator and how inquiries persist via Hibernate during your walkthrough.
+	</footer>
+</h:body>
+</html>
